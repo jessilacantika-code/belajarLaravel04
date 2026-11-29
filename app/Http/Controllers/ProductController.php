@@ -7,24 +7,24 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index(){
-        $data_toko = [
-            'nama_toko' => 'Tulis Nama Kamu',
-            'alamat_toko' => 'Jl. Terus Jadian Kagak',
-            'status_toko' => 'Belum Pasti'
-        ];
+public function index(){
+    $data_toko = [
+        'nama_toko' => 'Tulis Nama Kamu',
+        'alamat_toko' => 'Jl. Terus Jadian Kagak',
+        'status_toko' => 'Belum Pasti'
+    ];
 
-        // kita gunakan Eloquent ORM (Model Product dari Modul 8 & 9)
-        $data_product = Product::orderBy('id_product', 'desc')->paginate(10);
+    // kita gunakan Eloquent ORM (Model Product dari Modul 8 & 9)
+    $data_product = Product::orderBy('id_product', 'desc')->paginate(10);
 
-        return view('pages.Product.show', [
-            'data_toko' => $data_toko,
-            'data_produk' => $data_product,
-        ]);
-    }
+    return view('pages.Product.show', [
+        'data_toko' => $data_toko,
+        'data_produk' => $data_product,
+    ]);
+}
 
     public function addProduct(){
-        return view('pages.Product.addProduct');
+        return view('pages.product.addProduct');
     }
 
     public function store(Request $request){
@@ -60,21 +60,20 @@ class ProductController extends Controller
         return redirect('/product')->with('message','Data Berhasil Ditambahkan');
     }
 
-    public function show($id)
-    {
+    public function show($id){
         // query untuk menampilkan detail data sesuai id menggunakan Eloquent ORM
         $produk_detail = Product::findOrFail($id);
 
-        return view('pages.Product.detail', [
-            'detail_produk' => $produk_detail,
+        return view('pages.product.detail', [
+            'detail_produk' => $produk_detail
         ]);
     }
 
-    public function edit($id)
-    {
+    public function edit($id){
+        // mengambil 1 data spesifik dari id yang dikirimkan dari parameter
         $data_product = Product::findOrFail($id);
 
-        return view('pages.Product.editProduct', [
+        return view('pages.product.editProduct', [
             'updated_produk' => $data_product,
         ]);
     }
@@ -110,11 +109,9 @@ class ProductController extends Controller
         return redirect('/product')->with('message', 'Data Berhasil Diupdate');
     }
 
-    public function destroy($id)
-    {
+    public function destroy($id){
         // query untuk hapus data dari database
         Product::findOrFail($id)->delete();
-
         return redirect('/product')->with('message', 'Data Berhasil Dihapus');
     }
 }

@@ -1,47 +1,60 @@
 @extends('layouts.master')
 
 @section('content')
-<h1>Edit Produk</h1>
-<hr>
-
-@if ($errors->any())
-    <div class="alert alert-danger">
-        <ul class="mb-0">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
 <div class="card">
+    <div class="card-header">Edit Data Produk</div>
     <div class="card-body">
-        <form action="/product/{{ $updated_produk->id_product }}" method="POST">
-            @csrf
+        <form action="/product/{{$updated_produk->id_product}}" method="POST">
             @method('PUT')
-
-            <div class="mb-3">
-                <label for="name_product" class="form-label">Nama Produk</label>
-                <input type="text" name="name_product" id="name_product" class="form-control" value="{{ old('name_product', $updated_produk->name_product) }}">
+            @csrf
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Produk</label>
+                        <input type="text" name="name_product" class="form-control"
+                            value="{{old('name_product', $updated_produk->name_product)}}">
+                        {{-- kita berikan pesan jika terjadi error --}}
+                        @error('name_product')
+                        <div id="nameHelp" class="form-text text-danger">{{$message}}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="mb-3">
+                        <label class="form-label">Stock Produk</label>
+                        <input type="number" name="stock_product" class="form-control"
+                            value="{{old('stock_product', $updated_produk->stock_product)}}">
+                        {{-- kita berikan pesan jika terjadi error --}}
+                        @error('stock_product')
+                        <div id="stockHelp" class="form-text text-danger">{{$message}}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <div class="mb-3">
+                        <label class="form-label">Harga Produk</label>
+                        <input type="number" name="price_product" class="form-control"
+                            value="{{old('price_product', $updated_produk->price_product)}}">
+                        @error('price_product')
+                        <div id="priceHelp" class="form-text text-danger">{{$message}}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <textarea class="form-control" name="desc_product"
+                            rows="10">{{old('desc_product', $updated_produk->desc_product)}}</textarea>
+                        <label>Deskripsi Produk</label>
+                        {{-- kita berikan pesan jika terjadi error --}}
+                        @error('desc_product')
+                        <div id="descHelp" class="form-text text-danger">{{$message}}</div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-sm-12 mt-3">
+                    <button type="submit" class="btn btn-primary">Update Data</button>
+                </div>
             </div>
-
-            <div class="mb-3">
-                <label for="stock_product" class="form-label">Stok</label>
-                <input type="number" name="stock_product" id="stock_product" class="form-control" value="{{ old('stock_product', $updated_produk->stock_product) }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="price_product" class="form-label">Harga</label>
-                <input type="number" name="price_product" id="price_product" class="form-control" value="{{ old('price_product', $updated_produk->price_product) }}">
-            </div>
-
-            <div class="mb-3">
-                <label for="desc_product" class="form-label">Deskripsi</label>
-                <textarea name="desc_product" id="desc_product" rows="3" class="form-control">{{ old('desc_product', $updated_produk->desc_product) }}</textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            <a href="/product" class="btn btn-secondary">Batal</a>
         </form>
     </div>
 </div>
