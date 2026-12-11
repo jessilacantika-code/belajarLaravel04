@@ -7,21 +7,21 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-public function index(){
-    $data_toko = [
-        'nama_toko' => 'Tulis Nama Kamu',
-        'alamat_toko' => 'Jl. Terus Jadian Kagak',
-        'status_toko' => 'Belum Pasti'
-    ];
+    public function index(){
+        $data_toko = [
+            'nama_toko' => 'Tulis Nama Kamu',
+            'alamat_toko' => 'Jl. Terus Jadian Kagak',
+            'status_toko' => 'Belum Pasti'
+        ];
 
-    // kita gunakan Eloquent ORM (Model Product dari Modul 8 & 9)
-    $data_product = Product::orderBy('id_product', 'desc')->paginate(10);
+        // kita gunakan Eloquent ORM (Model Product dari Modul 8 & 9)
+        $data_product = Product::orderBy('id_product', 'desc')->paginate(10);
 
-    return view('pages.Product.show', [
-        'data_toko' => $data_toko,
-        'data_produk' => $data_product,
-    ]);
-}
+        return view('pages.product.show', [
+            'data_toko' => $data_toko,
+            'data_produk' => $data_product,
+        ]);
+    }
 
     public function addProduct(){
         return view('pages.product.addProduct');
